@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOSHIMI — 福祉の現場から、つくる</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@400;500;600;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #FAF9F5;
+    --sumi: #22242A;
+    --ai: #2E4A73;        /* 藍 */
+    --ai-deep: #1E3355;
+    --haiao: #8FA3BC;     /* 灰青 */
+    --line: #D9D6CE;
+    --shu: #B4533C;       /* 朱・ごく控えめに */
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  body {
+    background: var(--paper);
+    color: var(--sumi);
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 16px;
+    line-height: 1.9;
+    letter-spacing: 0.02em;
+  }
+  a { color: var(--ai); text-decoration: none; }
+  a:hover, a:focus-visible { text-decoration: underline; text-underline-offset: 4px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--ai); outline-offset: 3px; }
+
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* ---------- Header ---------- */
+  header {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(250, 249, 245, 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 14px 24px; max-width: 1040px; margin: 0 auto;
+  }
+  .nav .mark {
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 800; font-size: 1.05rem; letter-spacing: 0.12em;
+    color: var(--sumi);
+  }
+  .nav ul { display: flex; gap: 24px; list-style: none; }
+  .nav a { font-size: 0.85rem; letter-spacing: 0.08em; color: var(--sumi); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 48px;
+    padding: 88px 0 96px;
+    align-items: start;
+  }
+  .tate {
+    writing-mode: vertical-rl;
+    font-family: 'Shippori Mincho', serif;
+    font-weight: 600;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    line-height: 1.5;
+    letter-spacing: 0.22em;
+    color: var(--sumi);
+    border-right: 1px solid var(--line);
+    padding-right: 32px;
+    min-height: 380px;
+  }
+  .tate .accent { color: var(--ai); }
+  .hero-body { padding-top: 8px; max-width: 560px; }
+  .eyebrow {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem; letter-spacing: 0.18em;
+    color: var(--ai); margin-bottom: 20px;
+  }
+  .hero-body p { margin-bottom: 1.2em; }
+  .hero-body .name {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.1rem; font-weight: 600; letter-spacing: 0.15em;
+    margin-top: 32px;
+  }
+  .hero-body .name small {
+    display: block; font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem; font-weight: 400; letter-spacing: 0.2em;
+    color: var(--haiao); margin-top: 6px;
+  }
+
+  /* ---------- Section base ---------- */
+  section { padding: 80px 0; border-top: 1px solid var(--line); }
+  .sec-head { margin-bottom: 48px; }
+  .sec-head .ja {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.9rem; font-weight: 600; letter-spacing: 0.18em;
+  }
+  .sec-head .en {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem; letter-spacing: 0.22em;
+    color: var(--haiao); margin-top: 6px;
+  }
+  .sec-lede { max-width: 640px; margin-bottom: 40px; color: #45484F; }
+
+  /* ---------- Works ---------- */
+  .work {
+    display: grid;
+    grid-template-columns: 180px 1fr;
+    gap: 32px;
+    padding: 36px 0;
+    border-bottom: 1px dashed var(--line);
+  }
+  .work:last-child { border-bottom: none; }
+  .work-meta { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--haiao); letter-spacing: 0.08em; line-height: 2; }
+  .work-meta .cat {
+    display: inline-block;
+    border: 1px solid var(--ai); color: var(--ai);
+    padding: 1px 10px; border-radius: 2px;
+    margin-bottom: 10px; letter-spacing: 0.15em;
+  }
+  .work h3 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.25rem; font-weight: 600; letter-spacing: 0.08em;
+    margin-bottom: 12px;
+  }
+  .work p { color: #45484F; max-width: 620px; margin-bottom: 14px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tags span {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.05em;
+    background: #EFEDE6; color: #55585F;
+    padding: 3px 10px; border-radius: 2px;
+  }
+  .work .note { font-size: 0.8rem; color: var(--shu); margin-top: 10px; margin-bottom: 0; }
+
+  /* ---------- Skills ---------- */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  .skill-cell { background: var(--paper); padding: 28px 24px; }
+  .skill-cell h4 {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1rem; font-weight: 600; letter-spacing: 0.12em;
+    margin-bottom: 12px; color: var(--ai-deep);
+  }
+  .skill-cell ul { list-style: none; font-size: 0.85rem; color: #45484F; }
+  .skill-cell li { padding: 3px 0; }
+
+  /* ---------- About ---------- */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; max-width: 900px; }
+  .about-grid p { color: #45484F; margin-bottom: 1em; }
+
+  /* ---------- Contact ---------- */
+  .contact { text-align: center; padding: 96px 0 110px; }
+  .contact .ja {
+    font-family: 'Shippori Mincho', serif;
+    font-size: 1.6rem; font-weight: 600; letter-spacing: 0.2em;
+    margin-bottom: 20px;
+  }
+  .contact p { color: #45484F; margin-bottom: 32px; }
+  .btn {
+    display: inline-block;
+    font-family: 'Zen Kaku Gothic New', sans-serif;
+    font-size: 0.9rem; letter-spacing: 0.12em;
+    color: var(--paper); background: var(--ai);
+    padding: 14px 44px; border-radius: 2px;
+    transition: background 0.2s ease;
+  }
+  .btn:hover { background: var(--ai-deep); text-decoration: none; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 28px 24px;
+    text-align: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.68rem; letter-spacing: 0.15em; color: var(--haiao);
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width: 720px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding: 56px 0 64px; }
+    .tate {
+      writing-mode: horizontal-tb;
+      border-right: none; border-left: 4px solid var(--ai);
+      padding: 4px 0 4px 20px; min-height: 0;
+      font-size: 1.7rem; letter-spacing: 0.12em; line-height: 1.7;
+    }
+    .work { grid-template-columns: 1fr; gap: 14px; padding: 28px 0; }
+    .about-grid { grid-template-columns: 1fr; gap: 8px; }
+    .nav ul { gap: 16px; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="nav" aria-label="メイン">
+    <div class="mark">YOSHIMI</div>
+    <ul>
+      <li><a href="#dev">開発</a></li>
+      <li><a href="#design">デザイン</a></li>
+      <li><a href="#skills">スキル</a></li>
+      <li><a href="#about">経歴</a></li>
+      <li><a href="#contact">連絡</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main class="wrap">
+
+  <!-- Hero -->
+  <div class="hero">
+    <h1 class="tate">福祉の現場から、<br><span class="accent">つくる。</span></h1>
+    <div class="hero-body">
+      <p class="eyebrow">WELFARE × DX × DESIGN</p>
+      <p>生活介護施設に勤務しながら、現場の困りごとを起点にシステムとデザインをつくっています。利用者情報の管理、送迎、記録——毎日の業務に埋もれた「もっとよくできる」を、Google Apps Script とデザインの両輪で形にする。</p>
+      <p>現場を知る人間が、現場のためにつくる。それが私の仕事の軸です。</p>
+      <p class="name">YOSHIMI<small>WELFARE DX / DESIGNER &amp; DEVELOPER</small></p>
+    </div>
+  </div>
+
+  <!-- 開発 -->
+  <section id="dev">
+    <div class="sec-head">
+      <h2 class="ja">開発の仕事</h2>
+      <p class="en">DEVELOPMENT</p>
+    </div>
+    <p class="sec-lede">生活介護施設の運用課題を、Google Workspace と GCP を軸に解決するシステム群。すべて現場での実務経験から要件を起こし、設計・実装まで一人で担っています。</p>
+
+    <article class="work">
+      <div class="work-meta">
+        <span class="cat">SYSTEM</span><br>
+        2025 —<br>設計・実装
+      </div>
+      <div>
+        <h3>施設運用システム(利用者DB)</h3>
+        <p>利用者・送迎・緊急連絡・福祉制度・健康医療の5マスタで構成する施設運用の基盤データベース。誕生日カレンダー連携や受給者証等の期限アラートを備え、紙とバラバラのExcelに分散していた情報を一元化します。</p>
+        <div class="tags"><span>Google Apps Script</span><span>Google Sheets</span><span>Calendar API</span></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-meta">
+        <span class="cat">SYSTEM</span><br>
+        開発中<br>設計・実装
+      </div>
+      <div>
+        <h3>送迎管理・ルート最適化</h3>
+        <p>利用者の送迎業務を対象に、ルート算出と当日の運用管理を支援するアプリケーション。Maps API によるルート計算と、Gemini API を用いた柔軟な条件調整を組み合わせる構成で開発を進めています。</p>
+        <div class="tags"><span>GCP</span><span>Maps API</span><span>Gemini API</span><span>GAS</span></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-meta">
+        <span class="cat">DX</span><br>
+        2025 —<br>企画・検証
+      </div>
+      <div>
+        <h3>会議録自動化ワークフロー</h3>
+        <p>会議の録音から文字起こし・要約・共有までを自動化する取り組み。既製ツールの精度検証を経て、Whisper API による文字起こしと Gemini API による要約を組み合わせた構成へ改善。マイク配置など運用面の設計も含めて検討しています。</p>
+        <div class="tags"><span>Whisper API</span><span>Gemini API</span><span>業務設計</span></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- デザイン -->
+  <section id="design">
+    <div class="sec-head">
+      <h2 class="ja">デザインの仕事</h2>
+      <p class="en">DESIGN</p>
+    </div>
+    <p class="sec-lede">ウェブデザイナーとしての経験を土台に、福祉の場にふさわしい「伝わるかたち」をつくります。飾るためではなく、届けるためのデザイン。</p>
+
+    <article class="work">
+      <div class="work-meta">
+        <span class="cat">GRAPHIC</span><br>
+        2026<br>企画・デザイン
+      </div>
+      <div>
+        <h3>生活介護施設 フライヤー</h3>
+        <p>古民家を改装した施設の空気感を伝えるA4両面フライヤー。インクルーシブな文化施設の美意識を参照し、「福祉のお知らせ」ではなく「行ってみたくなる場所」として伝わる紙面を設計しました。</p>
+        <div class="tags"><span>アートディレクション</span><span>エディトリアル</span><span>HTML モックアップ</span></div>
+        <p class="note">※ 画像は準備中。完成後に紙面を掲載します。</p>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-meta">
+        <span class="cat">WEB</span><br>
+        経歴<br>デザイン・実装
+      </div>
+      <div>
+        <h3>ウェブデザイン</h3>
+        <p>ウェブデザイナーとしての制作経験を持ち、デザインからコーディングまで一貫して担当できます。本サイトも自身で設計・実装したものです。</p>
+        <div class="tags"><span>HTML / CSS</span><span>JavaScript</span><span>UI 設計</span></div>
+      </div>
+    </article>
+  </section>
+
+  <!-- スキル -->
+  <section id="skills">
+    <div class="sec-head">
+      <h2 class="ja">スキル</h2>
+      <p class="en">SKILLS</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-cell">
+        <h4>開発</h4>
+        <ul>
+          <li>Google Apps Script</li>
+          <li>HTML / CSS / JavaScript</li>
+          <li>Google Workspace 活用・管理</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <h4>クラウド・AI</h4>
+        <ul>
+          <li>GCP(Cloud Functions)</li>
+          <li>Maps API / Gemini API</li>
+          <li>Whisper API</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <h4>デザイン</h4>
+        <ul>
+          <li>ウェブデザイン</li>
+          <li>グラフィック・エディトリアル</li>
+          <li>アートディレクション</li>
+        </ul>
+      </div>
+      <div class="skill-cell">
+        <h4>現場</h4>
+        <ul>
+          <li>生活介護 実務経験 5年以上</li>
+          <li>業務フロー設計・DX 推進</li>
+          <li>記録・帳票の運用設計</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 経歴 -->
+  <section id="about">
+    <div class="sec-head">
+      <h2 class="ja">経歴</h2>
+      <p class="en">PROFILE</p>
+    </div>
+    <div class="about-grid">
+      <div>
+        <p>ウェブデザイナーとして制作の現場を経験したのち、福祉の世界へ。生活介護施設で5年以上、支援の実務に携わっています。</p>
+        <p>現場に入って気づいたのは、「困りごとの多くは、仕組みで軽くできる」ということ。日々の記録、送迎の段取り、情報の共有——そのひとつひとつを、業務の合間と業務外の時間で少しずつシステムにしてきました。</p>
+      </div>
+      <div>
+        <p>強みは、現場の暗黙知をそのまま設計に落とせること。要件を「聞く」のではなく、自分自身が要件を「生きている」ので、使われるものがつくれます。</p>
+        <p>これからは、福祉×DXを軸に、現場とテクノロジーの橋渡しをする仕事を広げていきたいと考えています。</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 連絡 -->
+  <section id="contact" class="contact">
+    <h2 class="ja">連絡先</h2>
+    <p>お仕事のご相談、ご質問はメールでお気軽にどうぞ。</p>
+    <a class="btn" href="mailto:your-email@example.com">メールを送る</a>
+  </section>
+
+</main>
+
+<footer>
+  © 2026 YOSHIMI — WELFARE × DX × DESIGN
+</footer>
+
+</body>
+</html>
