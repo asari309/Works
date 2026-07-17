@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
 <title>YOSHIMI — 福祉の現場から、つくる</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -139,6 +140,31 @@
     padding: 3px 10px; border-radius: 2px;
   }
   .work .note { font-size: 0.8rem; color: var(--shu); margin-top: 10px; margin-bottom: 0; }
+  .work-img {
+    display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0 4px;
+  }
+  .work-img img {
+    width: calc(33.333% - 8px); min-width: 140px;
+    aspect-ratio: 4 / 3; object-fit: cover;
+    border: 1px solid var(--line); border-radius: 2px;
+    background: #EFEDE6;
+  }
+  .work-img.flyer img {
+    width: calc(25% - 9px); min-width: 120px;
+    aspect-ratio: 210 / 297; object-fit: cover;
+  }
+  .work-img.logo img {
+    width: calc(33.333% - 8px); min-width: 140px;
+    aspect-ratio: 1 / 1; object-fit: contain;
+    background: #FFFFFF; padding: 18px;
+  }
+  .work-img.photo img {
+    width: calc(25% - 9px); min-width: 130px;
+    aspect-ratio: 1 / 1; object-fit: cover;
+  }
+  .work-img a { line-height: 0; }
+  .work-img a img { transition: opacity 0.2s ease; }
+  .work-img a:hover img { opacity: 0.85; }
 
   /* ---------- Skills ---------- */
   .skills-grid {
@@ -227,7 +253,7 @@
       <p class="eyebrow">WELFARE × DX × DESIGN</p>
       <p>生活介護施設に勤務しながら、現場の困りごとを起点にシステムとデザインをつくっています。利用者情報の管理、送迎、記録——毎日の業務に埋もれた「もっとよくできる」を、Google Apps Script とデザインの両輪で形にする。</p>
       <p>現場を知る人間が、現場のためにつくる。それが私の仕事の軸です。</p>
-      <p class="name">YOSHIMI<small>WELFARE DX / DESIGNER &amp; DEVELOPER</small></p>
+      <p class="name">YOSHIMI<small>社会福祉士 / DESIGNER &amp; DEVELOPER</small></p>
     </div>
   </div>
 
@@ -282,30 +308,102 @@
       <h2 class="ja">デザインの仕事</h2>
       <p class="en">DESIGN</p>
     </div>
-    <p class="sec-lede">ウェブデザイナーとしての経験を土台に、福祉の場にふさわしい「伝わるかたち」をつくります。飾るためではなく、届けるためのデザイン。</p>
+    <p class="sec-lede">デザイン専門教育と、フリーランスとして約20年の制作経験を土台に、福祉の場にふさわしい「伝わるかたち」をつくります。飾るためではなく、届けるためのデザイン。</p>
 
     <article class="work">
       <div class="work-meta">
-        <span class="cat">GRAPHIC</span><br>
-        2026<br>企画・デザイン
+        <span class="cat">INCLUSIVE</span><br>
+        現職<br>企画・製品化
       </div>
       <div>
-        <h3>生活介護施設 フライヤー</h3>
-        <p>古民家を改装した施設の空気感を伝えるA4両面フライヤー。インクルーシブな文化施設の美意識を参照し、「福祉のお知らせ」ではなく「行ってみたくなる場所」として伝わる紙面を設計しました。</p>
-        <div class="tags"><span>アートディレクション</span><span>エディトリアル</span><span>HTML モックアップ</span></div>
-        <p class="note">※ 画像は準備中。完成後に紙面を掲載します。</p>
+        <h3>利用者作品の製品化・商品開発</h3>
+        <p>生活介護施設の利用者が生み出す作品を、製品として世に出す取り組み。鳥のイラストはポーチ・バッグ・ポストカードに、緻密なアート作品はTシャツやグッズのシリーズに。手漉き紙のコースターや施設農園の麦茶も含め、商品企画からラベル・POP・販促物のデザインまでを一貫して手がけ、「支援の成果物」ではなく「欲しくなるプロダクト」に仕上げています。つくり手の表現が社会と出会う回路をつくる仕事です。</p>
+        <div class="work-img logo">
+          <a href="images/goods-hanare.jpg" target="_blank" rel="noopener"><img src="images/goods-hanare.jpg" alt="利用者の鳥のイラストを使ったポーチ・バッグ・ポストカード" loading="lazy"></a>
+          <a href="images/goods-original.jpg" target="_blank" rel="noopener"><img src="images/goods-original.jpg" alt="利用者のアート作品を使ったTシャツ・グッズのシリーズ" loading="lazy"></a>
+          <a href="images/coaster-pop.jpg" target="_blank" rel="noopener"><img src="images/coaster-pop.jpg" alt="手漉き紙コースター「はなれるコースター」の商品POP" loading="lazy"></a>
+          <a href="images/mugicha-label.jpg" target="_blank" rel="noopener"><img src="images/mugicha-label.jpg" alt="施設農園の麦茶 パッケージラベル" loading="lazy"></a>
+        </div>
+        <div class="tags"><span>商品企画</span><span>パッケージ・ラベル</span><span>POP</span><span>グッズ製作</span></div>
       </div>
     </article>
 
     <article class="work">
       <div class="work-meta">
-        <span class="cat">WEB</span><br>
-        経歴<br>デザイン・実装
+        <span class="cat">GRAPHIC</span><br>
+        現職・継続中<br>企画・デザイン
       </div>
       <div>
-        <h3>ウェブデザイン</h3>
-        <p>ウェブデザイナーとしての制作経験を持ち、デザインからコーディングまで一貫して担当できます。本サイトも自身で設計・実装したものです。</p>
-        <div class="tags"><span>HTML / CSS</span><span>JavaScript</span><span>UI 設計</span></div>
+        <h3>マルシェフライヤー・販促物</h3>
+        <p>施設が主催するマルシェのフライヤーを3年にわたり毎月制作(約36号)。あわせて大型バナーや、併設カフェの販促物のデザイン・製作も担当しています。毎月の定期発行で培った、限られた時間で確実に仕上げる制作体制も強みです。</p>
+        <div class="work-img flyer">
+          <a href="images/wvm202504.jpg" target="_blank" rel="noopener"><img src="images/wvm202504.jpg" alt="マルシェフライヤー 2025年4月号 表面" loading="lazy"></a>
+          <a href="images/wvm202504b.jpg" target="_blank" rel="noopener"><img src="images/wvm202504b.jpg" alt="マルシェフライヤー 2025年4月号 裏面(会場マップ・出店一覧)" loading="lazy"></a>
+          <a href="images/wvm202411.jpg" target="_blank" rel="noopener"><img src="images/wvm202411.jpg" alt="マルシェフライヤー 2024年11月 3周年記念号 表面" loading="lazy"></a>
+          <a href="images/wvm202411b.jpg" target="_blank" rel="noopener"><img src="images/wvm202411b.jpg" alt="マルシェフライヤー 2024年11月 3周年記念号 裏面" loading="lazy"></a>
+          <a href="images/wvm202210.jpg" target="_blank" rel="noopener"><img src="images/wvm202210.jpg" alt="マルシェフライヤー 2022年10月 初期の写真ベースデザイン" loading="lazy"></a>
+          <a href="images/wvm202211.jpg" target="_blank" rel="noopener"><img src="images/wvm202211.jpg" alt="マルシェフライヤー 2022年11月 1周年記念号" loading="lazy"></a>
+          <a href="images/wvm202301.jpg" target="_blank" rel="noopener"><img src="images/wvm202301.jpg" alt="マルシェフライヤー 2023年1月号" loading="lazy"></a>
+        </div>
+        <p class="note">立ち上げ期の写真ベースから、周年記念号、現行のイラストベースまで——毎月の発行を重ねながらデザインを育ててきました。クリックで拡大表示。</p>
+        <div class="tags"><span>フライヤー</span><span>大型バナー</span><span>カフェ販促物</span><span>DTP</span></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-meta">
+        <span class="cat">BRAND</span><br>
+        現職<br>デザイン
+      </div>
+      <div>
+        <h3>事業所ロゴデザイン</h3>
+        <p>法人の事業所・店舗のロゴデザインを担当。生活介護事業所の手描きの温かみあるマーク、ショートステイの「灯りのともる家」、カフェレストランの英字エンブレムなど、それぞれの場の理念と空気感をかたちに落とし込み、看板・印刷物・グッズへ展開できるアイデンティティとして設計しています。</p>
+        <div class="work-img logo">
+          <a href="images/hanare-logo.png" target="_blank" rel="noopener"><img src="images/hanare-logo.png" alt="生活介護事業所のロゴ(手描きの家のマーク)" loading="lazy"></a>
+          <a href="images/lodge-logo.png" target="_blank" rel="noopener"><img src="images/lodge-logo.png" alt="ショートステイ THE LODGE のロゴ" loading="lazy"></a>
+          <a href="images/restable.jpg" target="_blank" rel="noopener"><img src="images/restable.jpg" alt="カフェレストランのエンブレム型ロゴ" loading="lazy"></a>
+        </div>
+        <div class="tags"><span>ロゴ</span><span>ブランディング</span><span>VI 展開</span></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-meta">
+        <span class="cat">PRODUCT</span><br>
+        現職・外部受注<br>企画・印刷まで一貫
+      </div>
+      <div>
+        <h3>アパレル・グッズ製作(シルクスクリーン)</h3>
+        <p>会社アパレルや提携ジムのTシャツ、マルシェのロゴトートバッグなどを、デザインとシルクスクリーン印刷の両方を自ら担当して製作。外部からのデザイン・グッズ企画の受注にも対応しており、「描いて終わり」ではなく手を動かしてモノになるまで仕上げられるのが持ち味です。</p>
+        <div class="work-img photo">
+          <a href="images/tshirt-gym.jpg" target="_blank" rel="noopener"><img src="images/tshirt-gym.jpg" alt="提携ジムのカレッジロゴTシャツ(デザイン・シルクスクリーン印刷とも担当)" loading="lazy"></a>
+          <a href="images/tote-marche.jpg" target="_blank" rel="noopener"><img src="images/tote-marche.jpg" alt="マルシェのロゴトートバッグ 2サイズ(デザイン・シルクスクリーン印刷とも担当)" loading="lazy"></a>
+        </div>
+        <div class="tags"><span>アパレル</span><span>シルクスクリーン印刷</span><span>グッズ企画</span><span>外部受注</span></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-meta">
+        <span class="cat">GRAPHIC</span><br>
+        現職・継続中<br>企画・デザイン
+      </div>
+      <div>
+        <h3>施設のチラシ・パンフレット類</h3>
+        <p>事業所案内のパンフレットからイベント告知、掲示物まで、法人内で発生する印刷物の大半を担当。「福祉のお知らせ」ではなく「行ってみたくなる場所」として伝わることを大切に、企画・コピー・デザイン・入稿までを一貫して手がけています。現場の職員だからこそ、伝えるべきことの優先順位を外さない紙面がつくれます。</p>
+        <div class="tags"><span>パンフレット</span><span>チラシ</span><span>掲示物</span><span>エディトリアル</span></div>
+      </div>
+    </article>
+
+    <article class="work">
+      <div class="work-meta">
+        <span class="cat">FREELANCE</span><br>
+        2005 —<br>デザイン・実装
+      </div>
+      <div>
+        <h3>WEB制作・DTP・映像</h3>
+        <p>2005年から約20年、フリーランスの制作者として活動。大学の広報映像やWEBサイト、配布資料のデザインをはじめ、中小店舗のWEB制作・印刷物・写真撮影・映像まで、企画からコーディング・入稿までを一貫して手がけてきました。本サイトも自身で設計・実装したものです。</p>
+        <div class="tags"><span>HTML / CSS / JavaScript</span><span>WordPress</span><span>Adobe Creative Suite</span><span>DTP</span><span>映像</span></div>
       </div>
     </article>
   </section>
@@ -322,6 +420,7 @@
         <ul>
           <li>Google Apps Script</li>
           <li>HTML / CSS / JavaScript</li>
+          <li>WordPress サイト構築</li>
           <li>Google Workspace 活用・管理</li>
         </ul>
       </div>
@@ -336,14 +435,16 @@
       <div class="skill-cell">
         <h4>デザイン</h4>
         <ul>
-          <li>ウェブデザイン</li>
-          <li>グラフィック・エディトリアル</li>
-          <li>アートディレクション</li>
+          <li>Illustrator / Photoshop(実務・指導経験)</li>
+          <li>Premiere / After Effects / InDesign</li>
+          <li>WEB・DTP・映像・写真</li>
+          <li>シルクスクリーン印刷・グッズ企画</li>
         </ul>
       </div>
       <div class="skill-cell">
         <h4>現場</h4>
         <ul>
+          <li>社会福祉士(国家資格)</li>
           <li>生活介護 実務経験 5年以上</li>
           <li>業務フロー設計・DX 推進</li>
           <li>記録・帳票の運用設計</li>
@@ -360,12 +461,13 @@
     </div>
     <div class="about-grid">
       <div>
-        <p>ウェブデザイナーとして制作の現場を経験したのち、福祉の世界へ。生活介護施設で5年以上、支援の実務に携わっています。</p>
-        <p>現場に入って気づいたのは、「困りごとの多くは、仕組みで軽くできる」ということ。日々の記録、送迎の段取り、情報の共有——そのひとつひとつを、業務の合間と業務外の時間で少しずつシステムにしてきました。</p>
+        <p>デザイン専門学校でゲームクリエイションを学び、在学中にデザインコンペでの受賞、卒業制作の実写ショートムービーで優秀賞を受賞。卒業後は制作会社で映像制作からWEBデザインへと領域を広げました。</p>
+        <p>2005年からはフリーランスとして独立。WEB制作・DTP・写真撮影・映像制作を軸に、中小店舗を中心とした小回りの利く制作パートナーとして、約20年にわたり大学広報映像やWEBサイト、印刷物のデザインを手がけてきました。並行して音楽・イベント・接客・販売など多様な現場を経験し、企画から運営・経理まで含む実務の幅を培っています。</p>
       </div>
       <div>
-        <p>強みは、現場の暗黙知をそのまま設計に落とせること。要件を「聞く」のではなく、自分自身が要件を「生きている」ので、使われるものがつくれます。</p>
-        <p>これからは、福祉×DXを軸に、現場とテクノロジーの橋渡しをする仕事を広げていきたいと考えています。</p>
+        <p>その後、福祉の世界へ。<strong>社会福祉士</strong>として生活介護施設で5年以上、支援の実務に携わる中で気づいたのは、「困りごとの多くは、仕組みで軽くできる」ということ。日々の記録、送迎の段取り、情報の共有——そのひとつひとつを、業務の合間と業務外の時間で少しずつシステムにしてきました。</p>
+        <p>私生活では、小学生と園児のふたりの子を育てる親でもあります。支援者・つくり手であると同時に、保育や教育のサービスを日々受け取る側の当事者。「現場のリアル」と「保護者のリアル」の両方を知っていることは、子どもと家族に関わる事業を考えるうえで確かな土台になっています。</p>
+        <p>強みは、制作者としての20年と、現場の暗黙知をそのまま設計に落とせること。要件を「聞く」のではなく、自分自身が要件を「生きている」ので、使われるものがつくれます。これからは福祉×DXを軸に、現場とテクノロジーの橋渡しをする仕事を広げていきます。</p>
       </div>
     </div>
   </section>
